@@ -1,6 +1,6 @@
 # Análisis de Portafolios y Valoración CAPM
 
-Código en Python para el proyecto final de **Teoría del Seguro** (Opción 3: Inversión en tres activos inciertos más el mercado). El script aplica el modelo de elección media-varianza de Hal Varian y el CAPM sobre una ventana de **60 rendimientos mensuales** equiprobables ($\pi_s = 1/60$), que va de **diciembre de 2021 a noviembre de 2026** (tomando los precios de cierre de noviembre de 2021 como base).
+Código en Python para el proyecto final de **Teoría del Seguro** (Opción 3: Inversión en tres activos inciertos más el mercado). El script aplica el modelo de elección media-varianza de Hal Varian y el CAPM sobre una ventana de **60 rendimientos mensuales** equiprobables ($\pi_s = 1/60$), que va de diciembre de 2021 a noviembre de 2026 (tomando los precios de cierre de noviembre de 2021 como base).
 
 ## Activos del portafolio
 
