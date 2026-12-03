@@ -1,44 +1,44 @@
 # Análisis de Portafolios y Valoración CAPM
 
-Este repositorio contiene el código en Python del proyecto final de **Teoría del Seguro** (Opción 3: Inversión en tres activos inciertos más el mercado). El script implementa el enfoque de elección media-varianza de Hal Varian y el Modelo de Valoración de Activos Financieros (CAPM) sobre una serie histórica de $N = 60$ rendimientos mensuales equiprobables ($\pi_s = 1/60$), de octubre de 2021 a octubre de 2026.
+Código en Python para el proyecto final de **Teoría del Seguro** (Opción 3: Inversión en tres activos inciertos más el mercado). El script aplica el modelo de elección media-varianza de Hal Varian y el CAPM sobre una ventana de **60 rendimientos mensuales** equiprobables ($\pi_s = 1/60$), que va de **diciembre de 2021 a noviembre de 2026** (tomando los precios de cierre de noviembre de 2021 como base).
 
-## Activos incluidos
+## Activos del portafolio
 
-El análisis evalúa tres acciones estadounidenses de sectores distintos frente al índice general del mercado y a un instrumento gubernamental libre de riesgo:
+Trabajamos con tres acciones de distintos sectores en Estados Unidos, el S&P 500 como referencia del mercado y los bonos del Tesoro a 13 semanas como tasa libre de riesgo:
 
-| Clave | Ticker | Instrumento / Emisora | Rol en el modelo |
+| Clave | Ticker | Instrumento / Emisora | Papel en el análisis |
 | :--- | :--- | :--- | :--- |
 | **F** | `^IRX` | US Treasury Bill (13 semanas) | Activo libre de riesgo ($r_f$ mensual efectivo) |
-| **M** | `^GSPC` | Índice S&P 500 | Portafolio de mercado y volatilidad objetivo ($\sigma_M$) |
-| **A** | `MSFT` | Microsoft Corporation | Activo riesgoso — Tecnología y crecimiento |
-| **B** | `MO` | Altria Group, Inc. | Activo riesgoso — Consumo defensivo y dividendos |
-| **C** | `NEM` | Newmont Corporation | Activo riesgoso — Minería y cobertura en oro |
+| **M** | `^GSPC` | Índice S&P 500 | Mercado y volatilidad objetivo ($\sigma_M$) |
+| **A** | `MSFT` | Microsoft Corporation | Activo riesgoso (tecnología) |
+| **B** | `MO` | Altria Group, Inc. | Activo riesgoso (consumo defensivo) |
+| **C** | `NEM` | Newmont Corporation | Activo riesgoso (minería / oro) |
 
-## Estructura del cálculo
+## Qué hace el código
 
-El programa ejecuta los trece requerimientos cuantitativos del informe en secuencia:
+El script descarga los precios ajustados de Yahoo Finance y resuelve paso a paso todos los puntos del reporte:
 
-1. **Momentos individuales:** Calcula el rendimiento esperado ($r_i$), la varianza ($\sigma_i^2$) y la desviación estándar ($\sigma_i$) de cada activo.
-2. **Precio del riesgo:** Obtiene la pendiente $p_i = (r_i - r_f) / \sigma_i$ e identifica el activo con mayor compensación por unidad de riesgo.
-3. **Rectas presupuestarias:** Combina cada activo con $F$ para igualar la volatilidad del mercado ($\sigma_x = \sigma_M$) y determina la proporción invertida $x_i$ junto con el rendimiento resultante $r_x$.
-4. **Diversificación y cartera $P$:** Calcula covarianzas y correlaciones entre pares de activos riesgosos, asigna pesos en proporción al precio del riesgo ($w_i = p_i / \sum p_j$) y mide la reducción de desviación estándar frente al promedio ponderado sin diversificar.
-5. **Riesgo sistemático y CAPM:** Estima la covarianza con el mercado, el coeficiente beta ($\beta_i$), la cantidad de riesgo de mercado ($\beta_i \sigma_M$), el rendimiento ajustado por riesgo, el rendimiento de equilibrio ($r_i^*$) y la posición de cada acción respecto a la Recta del Mercado de Valores.
+1. **Estadística básica:** Rendimiento esperado ($r_i$), varianza ($\sigma_i^2$) y desviación estándar ($\sigma_i$) de cada serie.
+2. **Precio del riesgo:** Pendiente $p_i = (r_i - r_f) / \sigma_i$ para ver qué activo paga mejor por unidad de volatilidad.
+3. **Combinaciones con $F$:** Rectas presupuestarias mezclando cada activo con el bono libre de riesgo para igualar la volatilidad del mercado ($\sigma_x = \sigma_M$), calculando tanto el peso $x_i$ como el rendimiento esperado $r_x$.
+4. **Diversificación (cartera $P$):** Covarianzas y correlaciones entre `MSFT`, `MO` y `NEM`, construcción de la cartera $P$ ponderando por precio del riesgo ($w_i = p_i / \sum p_j$) y comparación de su volatilidad frente al promedio ponderado sin diversificar.
+5. **Riesgo de mercado y CAPM:** Covarianza con el S&P 500, betas ($\beta_i$), riesgo sistemático ($\beta_i \sigma_M$), rendimiento ajustado por riesgo, rendimiento teórico de equilibrio ($r_i^*$) y ubicación respecto a la recta de mercado.
 
-## Archivos generados
+## Archivos que genera
 
-Al correr el script, el programa exporta cinco tablas de respaldo en formato CSV y dos gráficas en alta resolución:
+Al ejecutar el script se guardan cinco archivos CSV con los datos y desgloses numéricos, además de dos gráficas:
 
-* `tabla_precios_mensuales.csv`: Precios de cierre ajustados por dividendos y *splits* de `M`, `A`, `B` y `C`.
-* `tasa_libre_riesgo_IRX.csv`: Serie histórica anualizada del bono del Tesoro a 13 semanas (`^IRX`).
-* `tabla_rendimientos_mensuales.csv`: Matriz con la probabilidad $\pi_s$ y los 60 rendimientos simples mensuales.
-* `tabla_resultados.csv`: Resumen con todos los indicadores estadísticos, pesos y métricas CAPM.
-* `tabla_operaciones_por_estado.csv`: Desglose completo de desviaciones, productos cruzados y sumatorias por mes.
-* `grafica_rectas_presupuestarias.png`: Rectas de combinación entre $F$ y cada activo frente a la volatilidad objetivo $\sigma_M$.
-* `grafica_recta_de_mercado.png`: Posición de `MSFT`, `MO` y `NEM` frente a la Recta del Mercado de Valores (CAPM).
+- `tabla_precios_mensuales.csv`: Precios de cierre ajustados (noviembre 2021 – noviembre 2026).
+- `tasa_libre_riesgo_IRX.csv`: Serie mensual anualizada de `^IRX`.
+- `tabla_rendimientos_mensuales.csv`: Probabilidad $\pi_s$ y los 60 rendimientos mensuales de cada activo.
+- `tabla_resultados.csv`: Tabla resumen con todas las métricas estadísticas, pesos y resultados del CAPM.
+- `tabla_operaciones_por_estado.csv`: Desglose mes por mes de desviaciones, productos cruzados y sumatorias para los anexos.
+- `grafica_rectas_presupuestarias.png`: Rectas de combinación entre $F$ y cada activo frente a $\sigma_M$.
+- `grafica_recta_de_mercado.png`: Posición de `MSFT`, `MO` y `NEM` respecto a la recta del CAPM.
 
-## Requisitos y ejecución
+## Cómo ejecutarlo
 
-El código requiere **Python 3.9 o superior** y las siguientes bibliotecas:
+Necesitas **Python 3.9 o superior** con las siguientes librerías instaladas:
 
 ```bash
 pip install numpy pandas matplotlib yfinance
