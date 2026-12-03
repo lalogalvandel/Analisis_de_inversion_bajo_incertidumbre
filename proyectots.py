@@ -16,7 +16,7 @@ riesgosos = ["A", "B", "C"]
 inicio = "2021-11-01"  
 fin = "2026-12-01"     
 
-DESCARGAR = True
+DESCARGAR = False
 
 if DESCARGAR:
     import yfinance as yf
