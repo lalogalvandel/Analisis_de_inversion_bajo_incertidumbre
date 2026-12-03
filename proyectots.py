@@ -248,6 +248,19 @@ for i in riesgosos:
     print(f"{i} ({tickers[i]}): {r[i]:.6f} - {r_capm[i]:.6f} = {dif[i]:+.6f} ({dif[i]:+.4%})  -> {posicion[i]}")
 print()
 
+p_P = (r_P - rf) / std_P
+x_P = sigma_x / std_P
+r_x_P = x_P * r_P + (1 - x_P) * rf
+beta_P = (w * beta).sum()  # equivale a Cov(R_P, R_M) / Var(R_M)
+riesgo_mkt_P = beta_P * std["M"]
+r_ajustado_P = r_P - beta_P * (r["M"] - rf)
+r_capm_P = rf + beta_P * (r["M"] - rf)
+dif_P = r_P - r_capm_P
+pos_P = (
+    "Sobre la recta de mercado" if np.isclose(dif_P, 0, atol=tol)
+    else ("Por encima de la recta de mercado" if dif_P > 0 else "Por debajo de la recta de mercado")
+)
+
 # Tabla de resultados para el informe
 resultados = pd.DataFrame({
     "r_i": r,
@@ -263,8 +276,19 @@ resultados = pd.DataFrame({
     "r_i - r_CAPM": dif,
     "posicion": pd.Series(posicion),
 })
-resultados.loc["P", ["r_i", "varianza", "sigma_i"]] = [r_P, var_P, std_P]
-resultados = resultados.loc[activos + ["P"]].round(6)
+
+resultados.loc["M", ["beta_i", "beta_sigma_m", "r_ajustado", "r_CAPM", "r_i - r_CAPM", "posicion"]] = [
+    1.0, std["M"], rf, r["M"], 0.0, "Sobre la recta de mercado"
+]
+
+resultados.loc["P"] = [
+    r_P, var_P, std_P, p_P, x_P, r_x_P,
+    beta_P, riesgo_mkt_P, r_ajustado_P, r_capm_P, dif_P, pos_P
+]
+
+resultados = resultados.loc[activos + ["P"]]
+cols_num = resultados.columns.drop("posicion")
+resultados[cols_num] = resultados[cols_num].astype(float).round(6)
 resultados.to_csv("tabla_resultados.csv", encoding="utf-8-sig")
 
 print(" Tabla de resultados (mensual, en decimales) ")
