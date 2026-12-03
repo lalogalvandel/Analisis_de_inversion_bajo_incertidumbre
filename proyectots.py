@@ -13,11 +13,9 @@ import matplotlib.pyplot as plt
 tickers = {"M": "^GSPC", "A": "MSFT", "B": "MO", "C": "NEM"}
 activos = ["M", "A", "B", "C"]
 riesgosos = ["A", "B", "C"]
-inicio = "2021-10-01"
-fin = "2026-10-31"
+inicio = "2021-11-01"  
+fin = "2026-12-01"     
 
-# True  -> descarga los datos de Yahoo Finance y los guarda en csv
-# False -> lee los csv guardados para conservar los mismos valores del informe
 DESCARGAR = True
 
 if DESCARGAR:
